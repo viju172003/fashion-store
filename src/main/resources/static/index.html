@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fashion Store</title>
+<style>
+:root{--bg:#fbfaff;--card:#fff;--ink:#1d2147;--line:#dedff0;--accent:#a3195b;--gold:#d9a520}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;padding:12px 5%}
+h1,h2{font-family:Georgia,serif;margin:0}h1{margin-right:auto}
+.hero{padding:44px 5%;background:var(--accent);color:#fff;border-bottom:8px double var(--gold)}.hero h2{font-size:clamp(1.8rem,5vw,3rem)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:20px 5% 0}.bar input{flex:1;min-width:180px}
+input,select,button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+button{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer}button.plain{background:#fff;color:var(--ink);border-color:var(--line)}button.on{background:var(--ink);color:#fff}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold)}
+#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;padding:20px 5%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}.card:hover{transform:translateY(-4px)}
+.pic{font-size:72px;text-align:center;padding:24px;cursor:pointer}.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.info .row:last-child{margin-top:auto}
+aside{position:fixed;z-index:4;top:0;right:0;bottom:0;width:min(380px,100%);background:#fff;box-shadow:-8px 0 30px #0003;padding:20px;overflow:auto;transform:translateX(105%);visibility:hidden;transition:.3s}aside.open{transform:none;visibility:visible}
+aside .row{border-bottom:1px solid var(--line);padding:10px 0}
+dialog{border:0;border-radius:12px;width:min(360px,92%);padding:20px}dialog::backdrop{background:#1d214799}dialog input{width:100%;margin:4px 0}
+#msg{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;border:2px solid var(--gold)}#msg:empty{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;min-height:380px;background:radial-gradient(circle at 80% 30%,#d9457f,transparent 55%),linear-gradient(120deg,#2a0a3d,#8e1257)}
+.hero h2{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.1}.hero p{font-size:1.15rem;max-width:34ch}.hero button{background:#f2b824;border-color:#f2b824;color:#2a0a3d;font-weight:700;margin:4px 0}
+#hero-art{display:flex;gap:12px}#hero-art div{flex:1;background:#fff6e8;border:3px solid #f2b824;border-radius:999px 999px 12px 12px;padding:36px 4px 12px}#hero-art div:nth-child(2){transform:translateY(-22px)}
+@media(max-width:750px){.hero{grid-template-columns:1fr}}
+body{background:#fff;color:#17151a;font-family:'Helvetica Neue',Arial,sans-serif}h1,h2{font-family:Didot,'Bodoni MT',Georgia,serif;font-weight:400}
+header{background:#fff;color:#17151a;border-bottom:1px solid #e8e5e1}button{background:#17151a;border-color:#17151a;border-radius:0}button.on{background:#7a1f3d}
+.hero{display:block;min-height:75vh;padding:22vh 6% 40px;border:0;color:#fff;background:linear-gradient(90deg,#000b,#0002),url(https://images.unsplash.com/photo-1742287724816-4a8a1cc7ad5c?w=1600&q=70&auto=format&fit=crop) center/cover,#3a1c2b}
+.hero h2{font-size:clamp(2.6rem,7vw,5.5rem)}.hero button{background:#fff;border-color:#fff;color:#17151a;padding:13px 28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;padding:8px}.tiles .tile{height:300px;border:0;display:flex;align-items:flex-end;padding:18px;font-size:1.4rem;color:#fff;background-color:#8a7f78;background-size:cover;background-position:center}
+.title{font-size:2rem;padding:36px 5% 0}
+.rail,#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;padding:20px 5%}
+.card{border:0;border-radius:0}.card .pic{padding:0;aspect-ratio:3/4;overflow:hidden;background:#f1eeea!important;display:flex;align-items:center;justify-content:center;width:100%}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover img{transform:scale(1.05)}.missing{font-size:14px;color:#6b625c;padding:12px}
+dialog .pic{aspect-ratio:3/4;max-height:45vh;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+</style></head><body>
+<header><h1>Fashion Store</h1><span id="who"></span><button id="account" class="plain">Log in</button><button id="cartbtn">Cart (0)</button></header>
+<section class="hero"><h2>The festive edit</h2><p>Sarees, lehengas and modern silhouettes.</p><button onclick="shop('Ethnic')">Shop ethnic</button> <button onclick="shop('Western')">Shop western</button></section>
+<div class="tiles"><button class="tile" onclick="shop('Ethnic')" style="background-image:linear-gradient(transparent 50%,#000a),url(https://images.unsplash.com/photo-1692992193981-d3d92fabd9cb?w=700&q=70&auto=format&fit=crop)">Ethnic</button><button class="tile" onclick="shop('Western')" style="background-image:linear-gradient(transparent 50%,#000a),url(https://images.unsplash.com/photo-1766365350371-655edd36e7b8?w=700&q=70&auto=format&fit=crop)">Western</button><button class="tile" onclick="shop('Footwear')" style="background-image:linear-gradient(transparent 50%,#000a),url(https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?w=700&q=70&auto=format&fit=crop)">Footwear</button><button class="tile" onclick="shop('Watches')" style="background-image:linear-gradient(transparent 50%,#000a),url(https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700&q=70&auto=format&fit=crop)">Watches</button><button class="tile" onclick="shop('Accessories')" style="background-image:linear-gradient(transparent 50%,#000a),url(https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700&q=70&auto=format&fit=crop)">Accessories</button></div><h2 class="title">New arrivals</h2><div class="rail" id="new"></div><h2 class="title">Selling fast</h2><div class="rail" id="fast"></div><h2 class="title">All products</h2>
+<div class="bar"><input id="search" placeholder="Search products" aria-label="Search products"><select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select><select id="max" aria-label="Price"><option value="">Any price</option><option value="1000">Up to ₹1,000</option><option value="2500">Up to ₹2,500</option><option value="5000">Up to ₹5,000</option></select><label><input type="checkbox" id="stock"> In stock</label><button id="add" class="plain" hidden>Add product</button></div>
+<div class="bar" id="chips"></div>
+<main id="products"></main>
+<aside id="drawer" aria-label="Cart and orders"><div class="row"><h2>Your cart</h2><button id="close" class="plain">Close</button></div><div id="cart"></div><h2 id="total"></h2><button id="order">Place order</button><h2>Orders</h2><div id="orders"></div></aside>
+<dialog id="login"><h2>Your account</h2><input id="name" placeholder="Full name (to register)"><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password, 6+ characters"><p id="err" role="alert"></p><button id="in">Log in</button> <button id="reg" class="plain">Register</button> <button class="plain" onclick="this.closest('dialog').close()">Cancel</button></dialog>
+<dialog id="detail"></dialog>
+<dialog id="admin"><h2>Add a product</h2><input id="pn" placeholder="Name"><input id="pd" placeholder="Description"><input id="pp" type="number" placeholder="Price"><input id="ps" type="number" placeholder="Stock"><select id="pc"><option>Ethnic</option><option>Western</option><option>Footwear</option><option>Accessories</option><option>Watches</option></select><p id="aerr" role="alert"></p><button id="addp">Add product</button> <button class="plain" onclick="this.closest('dialog').close()">Cancel</button></dialog>
+<div id="msg" role="status"></div>
+<script>
+const $=id=>document.getElementById(id), rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+let auth=null,list=[],cat='All',timer,wish=new Set();
+try{wish=new Set(JSON.parse(localStorage.getItem('wish')||'[]'))}catch(e){}
+const look={Ethnic:['🥻','#fde4ef'],Western:['👗','#e3e8ff'],Footwear:['👟','#dff5ea'],Accessories:['👜','#fff0cc'],Watches:['⌚','#e8e8f0']};
+
+let uid=0;
+const styles={'cotton kurta':['kurta','#2b3f8c','#f4e3b2','floral'],'anarkali':['anarkali','#0f7a6c','#ffd66b','dots'],
+'silk saree':['saree','#8e1257','#f2b824','zari'],'banarasi':['saree','#b3261e','#ffd45c','floral'],
+'lehenga':['lehenga','#c2185b','#ffd45c','zari'],'salwar':['kurta','#e0861f','#fff3d6','dots'],'sharara':['sharara','#5b2a86','#f6c453','zari'],
+'denim jacket':['jacket','#3a6ea5','#cfe0f3','stripes'],'denim dress':['dress','#456f9e','#dce9f7','stripes'],
+'summer':['dress','#f28ca6','#fff6a8','floral'],'maxi':['gown','#2e8b74','#d8fff0','floral'],'party':['gown','#1d2147','#e8c468','dots'],
+'a-line':['dress','#7a3e9d','#e9d5ff','checks'],'wrap':['dress','#c4472f','#ffe1c7','dots'],'linen':['shirt','#7fa7a0','#ffffff','checks'],
+'heritage':['watch','#8a5a2b','#fffaf0','roman'],'mesh':['watch','#c98474','#ffe3ea','mesh'],'smart':['smart','#222831','#4ee1a0',''],
+'sneaker':['shoe','#f2f2f2','#d94f70',''],'running':['shoe','#1f6feb','#c6f432','run'],'formal':['shoe','#1c1c1c','#6b4a32',''],
+'heels':['heel','#b3261e','#f2b824',''],'sandal':['sandal','#9b6236','#e8c39e',''],'tote':['bag','#b98b4e','#6b3f1d','stripes']};
+const fallback={Ethnic:['kurta','#8e1257','#f2b824','zari'],Western:['dress','#1f6feb','#fff','dots'],Footwear:['shoe','#555','#eee',''],Watches:['watch','#555','#fff','roman'],Accessories:['bag','#b98b4e','#6b3f1d','checks']};
+function svg(p){
+  const n=p.name.toLowerCase(),k=Object.keys(styles).find(k=>n.includes(k));
+  const [shape,c,a,pat]=styles[k]||fallback[p.category]||fallback.Accessories;
+  const id='p'+(uid++),fill=`url(#${id})`;
+  const motif={dots:`<circle cx="5" cy="5" r="1.8" fill="${a}"/>`,stripes:`<path d="M2 0V12" stroke="${a}" stroke-width="1.5"/>`,
+    checks:`<path d="M0 6H12M6 0V12" stroke="${a}" opacity=".6"/>`,zari:`<path d="M6 2L9 6L6 10L3 6Z" fill="${a}"/>`,
+    floral:`<g fill="${a}"><circle cx="6" cy="3" r="1.7"/><circle cx="9" cy="6" r="1.7"/><circle cx="6" cy="9" r="1.7"/><circle cx="3" cy="6" r="1.7"/></g>`}[pat]||'';
+  const hem=d=>`<path d="${d}" stroke="${a}" stroke-width="4" fill="none"/>`;
+  const top='M48 18Q60 28 72 18L84 26L78 46L72 42L72 54H48V42L42 46L36 26Z';
+  const body={
+    kurta:`<path fill="${fill}" d="M48 14Q60 24 72 14L86 24L96 62L85 65L76 40L82 108H38L44 40L35 65L24 62L34 24Z"/>${hem('M38 106H82')}${hem('M60 20V50')}`,
+    anarkali:`<path fill="${fill}" d="${top}"/><path fill="${fill}" d="M48 52H72L100 108Q60 118 20 108Z"/>${hem('M21 106Q60 116 99 106')}${hem('M48 53H72')}`,
+    lehenga:`<path fill="${fill}" d="M46 16H74L80 40L70 38V46H50V38L40 40Z"/><path fill="${fill}" d="M48 56H72L102 110H18Z"/>${hem('M20 106H100')}<path d="M76 16Q96 60 70 108" stroke="${a}" stroke-width="9" fill="none" opacity=".75"/>`,
+    sharara:`<path fill="${fill}" d="${top}"/><path fill="${fill}" d="M48 56H60L58 74L52 110H24Z M72 56H60L62 74L68 110H96Z"/>${hem('M24 108H52M68 108H96')}`,
+    saree:`<path fill="${fill}" d="M46 28Q60 36 74 28L80 50L70 54L84 110H34L50 54L40 50Z"/><circle cx="60" cy="17" r="10" fill="#c98e6a"/><path d="M76 30Q58 60 38 74L32 96" stroke="${c}" stroke-width="16" fill="none"/>${hem('M83 34Q64 66 45 80L39 100')}${hem('M35 108H84')}`,
+    dress:`<path fill="${fill}" d="${top}"/><path fill="${fill}" d="M48 52H72L88 98H32Z"/>${hem('M48 53H72')}`,
+    gown:`<path fill="${fill}" d="M46 18L52 30L60 24L68 30L74 18L72 56Q78 86 98 112H22Q42 86 48 56Z"/>${hem('M48 55H72')}`,
+    jacket:`<path fill="${fill}" d="M46 16L60 30L74 16L94 30L102 92L88 94L82 52V100H38V52L32 94L18 92L26 30Z"/>${hem('M60 30V100')}${hem('M42 58H52M68 58H78')}`,
+    shirt:`<path fill="${fill}" d="M46 16L60 26L74 16L98 34L88 52L80 46V106H40V46L32 52L22 34Z"/><path d="M60 26V106" stroke="#33524d" stroke-width="2" stroke-dasharray="2 9"/>`,
+    watch:`<rect x="47" y="6" width="26" height="108" rx="7" fill="${c}"/>${pat==='mesh'?'<path d="M50 10V110M55 10V110M60 10V110M65 10V110M70 10V110" stroke="#fff" opacity=".45" stroke-dasharray="3 2"/>':'<path d="M51 10V34M69 10V34M51 86V110M69 86V110" stroke="#f5deb3" stroke-dasharray="3 3"/>'}<circle cx="60" cy="60" r="31" fill="${a}" stroke="#b8893b" stroke-width="5"/>${pat==='roman'?'<g font-size="9" font-family="serif" text-anchor="middle" fill="#222"><text x="60" y="41">XII</text><text x="81" y="63">III</text><text x="60" y="85">VI</text><text x="39" y="63">IX</text></g>':'<path d="M60 34V39M86 60H81M60 86V81M34 60H39" stroke="#8d4b55" stroke-width="3"/>'}<path d="M60 60V44M60 60L72 66" stroke="#222" stroke-width="3" stroke-linecap="round"/>`,
+    smart:`<rect x="45" y="4" width="30" height="112" rx="12" fill="#e4572e"/><rect x="30" y="30" width="60" height="60" rx="16" fill="${c}" stroke="#999" stroke-width="3"/><g fill="${a}" text-anchor="middle" font-family="sans-serif"><text x="60" y="58" font-size="18">10:09</text></g><path d="M40 72H50L55 64L62 80L67 72H80" stroke="${a}" stroke-width="2" fill="none"/>`,
+    shoe:`<path fill="${c}" stroke="#555" d="M14 58L40 52Q58 74 86 74Q108 76 108 90H14Z"/><rect x="12" y="88" width="98" height="10" rx="5" fill="${a}"/><path d="M46 62L40 72M54 68L48 78M62 72L58 82" stroke="${a}" stroke-width="3"/>${pat==='run'?`<path d="M20 80Q50 66 90 84" stroke="${a}" stroke-width="5" fill="none"/>`:''}`,
+    heel:`<path fill="${c}" d="M22 34Q40 70 70 78L102 88Q108 98 92 98H66Q50 72 36 68L34 100H26L18 46Z"/><circle cx="84" cy="88" r="4" fill="${a}"/>`,
+    sandal:`<rect x="14" y="82" width="94" height="14" rx="7" fill="${c}"/><path d="M34 82Q50 44 68 82M66 82Q82 54 98 82M22 82Q14 54 34 50" stroke="${c}" stroke-width="8" fill="none"/><path d="M18 89H104" stroke="${a}" stroke-dasharray="4 4"/>`,
+    bag:`<path d="M42 48Q44 14 60 14T78 48" stroke="${a}" stroke-width="6" fill="none"/><path fill="${fill}" d="M28 44H92L100 108H20Z"/>`
+  }[shape];
+  return `<svg viewBox="0 0 120 120" width="100%" height="150" aria-hidden="true"><defs><pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${c}"/>${motif}</pattern></defs>${body}</svg>`;
+}
+const PHOTOS={"hero": "1742287724816-4a8a1cc7ad5c", "cat-ethnic": "1692992193981-d3d92fabd9cb", "cat-western": "1766365350371-655edd36e7b8", "cat-footwear": "1535043934128-cf0b28d52f95", "cat-watches": "1523170335258-f5ed11844a49", "cat-accessories": "1496747611176-843222e1e57c", "silk-saree": "1610189012906-4c0aa9b9781e", "banarasi-saree": "1628477116196-48afe0d209e0", "lehenga-choli": "1769500804057-ca1391bf4617", "anarkali-dress": "1624214390234-2849d6a888c0", "salwar-suit": "1597897569252-9df44c7de0db", "cotton-kurta": "1610030469668-8e9f641aaf27", "sharara-set": "1622207691293-5cd80466dab3", "summer-dress": "1762154057377-cc9d3dd6900c", "maxi-dress": "1774437315316-6ee026fff0f2", "party-gown": "1783881210991-fe3c3c5759cd", "a-line-dress": "1502716119720-b23a93e5fe1b", "wrap-dress": "1683660107856-cdad7a562d12", "denim-dress": "1617383619176-593fe8bfcde4", "linen-shirt": "1532675432006-329c6fed7045", "satin-top": "1678801868819-4e17d4ea7cde", "denim-jacket": "1511130558090-00af810c21b1", "blue-jeans": "1611233299310-f6276ff55307", "heritage-leather-watch": "1524805444758-089113d48a6d", "rose-gold-mesh-watch": "1620625515032-6ed0c1790c75", "pulse-smart-watch": "1546868871-7041f2a55e12", "white-sneakers": "1608231387042-66d1773070a5", "running-shoes": "1595950653106-6c9ebd614d3a", "formal-shoes": "1605733513549-de9b150bd70d", "block-heels": "1543163521-1bf539c55dd2", "leather-sandals": "1590099033615-be195f8d575c", "tote-bag": "1496747611176-843222e1e57c"};
+function photo(name){
+  const f=name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),i=new Image(),types=['jpg','jpeg','png','webp'];let n=0;
+  i.alt=name;i.onerror=()=>{if(++n<types.length)i.src=`images/${f}.${types[n]}`;else i.replaceWith(el('span','Add photo: '+f+'.jpg','missing'))};
+  i.src=PHOTOS[f]?'https://images.unsplash.com/photo-'+PHOTOS[f]+'?w=700&q=70&auto=format&fit=crop':`images/${f}.jpg`;return i;
+}
+function rails(){
+  $('new').replaceChildren(...[...list].sort((a,b)=>b.id-a.id).slice(0,4).map(card));
+  $('fast').replaceChildren(...list.filter(p=>p.stock>0).sort((a,b)=>a.stock-b.stock).slice(0,4).map(card));
+}
+function shop(c){cat=c;draw();$('chips').scrollIntoView({behavior:'smooth',block:'center'})}
+const art=p=>look[p.category]||['🛍️','#eee'];
+async function api(url,method='GET',body){
+  const headers={};if(auth)headers.Authorization=auth;if(body)headers['Content-Type']='application/json';
+  const r=await fetch(url,{method,headers,body:body&&JSON.stringify(body)});
+  const t=await r.text(),d=t?JSON.parse(t):null;
+  if(!r.ok)throw new Error(r.status===401?'Wrong email or password':d?.message||'Request failed');
+  return d;
+}
+function toast(m){$('msg').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3000)}
+const run=async(f,out)=>{try{if(out)$(out).textContent='';await f()}catch(e){out?$(out).textContent=e.message:toast(e.message)}};
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn,cls){const b=el('button',text,cls);b.onclick=()=>run(fn);return b}
+function line(...kids){const d=el('div',null,'row');d.append(...kids);return d}
+async function add(id){
+  if(!auth){$('login').showModal();return}
+  await api('/api/cart/'+id,'POST');await refresh();toast('Added to cart');
+}
+function detail(p){
+  const [icon,bg]=art(p),pic=el('div',icon,'pic');pic.style.background=bg;pic.innerHTML='';pic.append(photo(p.name));
+  const buy=btn('Add to cart',async()=>{$('detail').close();await add(p.id)});buy.disabled=!p.stock;
+  $('detail').replaceChildren(pic,el('h2',p.name),el('p',p.description),line(el('b',rs(p.price)),el('span',p.stock+' in stock')),line(btn('Close',()=>$('detail').close(),'plain'),buy));
+  $('detail').showModal();
+}
+function card(p){
+  const [icon,bg]=art(p),c=el('article',null,'card'),pic=el('button',icon,'pic'),info=el('div',null,'info');
+  pic.style.cssText='border:0;border-radius:0;background:'+bg;pic.innerHTML='';pic.append(photo(p.name));pic.setAttribute('aria-label','View '+p.name);pic.onclick=()=>detail(p);
+  const heart=btn(wish.has(p.id)?'♥':'♡',()=>{wish.has(p.id)?wish.delete(p.id):wish.add(p.id);try{localStorage.setItem('wish',JSON.stringify([...wish]))}catch(e){}draw()},'plain');
+  heart.setAttribute('aria-label','Wishlist '+p.name);
+  const buy=btn(p.stock?'Add to cart':'Sold out',()=>add(p.id));buy.disabled=!p.stock;
+  info.append(line(el('b',p.name),heart),el('small',p.description),el('small',p.stock<=3?'Only '+p.stock+' left':'In stock'),line(el('b',rs(p.price)),buy));
+  if(auth)info.append(btn('Delete product',async()=>{await api('/api/products/'+p.id,'DELETE');await refresh();toast('Product deleted')},'plain'));
+  c.append(pic,info);return c;
+}
+function draw(){
+  const q=$('search').value.toLowerCase(),s=Number($('sort').value);
+  const shown=list.filter(p=>p.name.toLowerCase().includes(q)&&(!$('max').value||p.price<=Number($('max').value))&&(!$('stock').checked||p.stock>0)&&(cat==='All'||(cat==='Wishlist'?wish.has(p.id):p.category===cat)));
+  if(s)shown.sort((a,b)=>s*(a.price-b.price));
+  $('chips').replaceChildren(...['All',...Object.keys(look),'Wishlist'].map(n=>btn(n,()=>{cat=n;draw()},n===cat?'on':'plain')));
+  $('products').replaceChildren(...shown.map(card));
+  if(!shown.length)$('products').textContent='No products here yet. Try another filter.';
+}
+async function refresh(){
+  list=await api('/api/products');draw();rails();$('add').hidden=!auth;
+  if(!auth)return;
+  const cart=await api('/api/cart'),orders=await api('/api/orders');
+  const change=(url,m)=>async()=>{await api(url,m);await refresh()};
+  $('cart').replaceChildren(...cart.map(c=>{const u='/api/cart/'+c.productId;
+    return line(el('span',c.name),line(btn('−',change(u+'/decrease','POST'),'plain'),el('b',c.quantity),btn('+',change(u,'POST'),'plain'),btn('Remove',change(u,'DELETE'),'plain')))}));
+  if(!cart.length)$('cart').textContent='Your cart is empty. Add a product.';
+  $('cartbtn').textContent=`Cart (${cart.reduce((s,c)=>s+c.quantity,0)})`;
+  $('total').textContent='Total: '+rs(cart.reduce((s,c)=>s+c.price*c.quantity,0));
+  $('order').disabled=!cart.length;
+  $('orders').replaceChildren(...orders.reverse().map(o=>line(el('span','Order #'+o.id),el('span',o.status),el('b',rs(o.totalAmount)))));
+  if(!orders.length)$('orders').textContent='No orders yet.';
+}
+async function login(){
+  auth='Basic '+btoa(String.fromCharCode(...new TextEncoder().encode($('email').value+':'+$('pass').value)));
+  try{const me=await api('/api/auth/me');$('who').textContent='Hi, '+me.fullName}catch(e){auth=null;throw e}
+  $('login').close();$('account').textContent='Log out';await refresh();toast('Logged in');
+}
+$('account').onclick=()=>auth?location.reload():$('login').showModal();
+$('cartbtn').onclick=()=>auth?$('drawer').classList.add('open'):$('login').showModal();
+$('close').onclick=()=>$('drawer').classList.remove('open');
+$('in').onclick=()=>run(login,'err');
+$('reg').onclick=()=>run(async()=>{await api('/api/auth/register','POST',{fullName:$('name').value,email:$('email').value,password:$('pass').value});await login()},'err');
+$('order').onclick=()=>run(async()=>{const o=await api('/api/orders','POST');await refresh();toast('Order #'+o.id+' placed 🎉')});
+$('add').onclick=()=>$('admin').showModal();
+$('addp').onclick=()=>run(async()=>{await api('/api/products','POST',{name:$('pn').value,description:$('pd').value,price:$('pp').value,stock:Number($('ps').value),category:$('pc').value});$('admin').close();await refresh();toast('Product added')},'aerr');
+$('max').onchange=$('stock').onchange=draw;$('search').oninput=$('sort').onchange=draw;
+run(refresh);
+</script></body></html>

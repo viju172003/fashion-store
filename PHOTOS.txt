@@ -1,0 +1,33 @@
+File name  ->  what to search on pexels.com or unsplash.com
+hero.jpg  ->  Indian fashion campaign (wide photo)
+cat-ethnic.jpg  ->  ethnic fashion
+cat-western.jpg  ->  western fashion
+cat-footwear.jpg  ->  footwear fashion
+cat-watches.jpg  ->  watches fashion
+cat-accessories.jpg  ->  accessories fashion
+blue-jeans.jpg  ->  Blue jeans model
+satin-top.jpg  ->  Satin top model
+anarkali-dress.jpg  ->  Anarkali dress model
+lehenga-choli.jpg  ->  Lehenga choli model
+salwar-suit.jpg  ->  Salwar suit model
+maxi-dress.jpg  ->  Maxi dress model
+party-gown.jpg  ->  Party gown model
+a-line-dress.jpg  ->  A-line dress model
+wrap-dress.jpg  ->  Wrap dress model
+denim-dress.jpg  ->  Denim dress model
+banarasi-saree.jpg  ->  Banarasi saree model
+sharara-set.jpg  ->  Sharara set model
+heritage-leather-watch.jpg  ->  Heritage leather watch model
+rose-gold-mesh-watch.jpg  ->  Rose gold mesh watch model
+pulse-smart-watch.jpg  ->  Pulse smart watch model
+block-heels.jpg  ->  Block heels model
+running-shoes.jpg  ->  Running shoes model
+formal-shoes.jpg  ->  Formal shoes model
+cotton-kurta.jpg  ->  Cotton kurta model
+silk-saree.jpg  ->  Silk saree model
+denim-jacket.jpg  ->  Denim jacket model
+summer-dress.jpg  ->  Summer dress model
+linen-shirt.jpg  ->  Linen shirt model
+white-sneakers.jpg  ->  White sneakers model
+leather-sandals.jpg  ->  Leather sandals model
+tote-bag.jpg  ->  Tote bag model
