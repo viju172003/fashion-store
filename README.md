@@ -1,23 +1,39 @@
-# Fashion Store (Spring Boot)
 
-Register, log in, browse and search products, manage a cart and place orders.
+# Fashion Store
 
-## Run
-Needs Java 17+ and Maven.
+## Project Overview
+Fashion Store is a web-based e-commerce application
+developed using Spring Boot. It allows users to
+browse fashion products and manage their shopping
+experience through an online platform.
 
-    mvn spring-boot:run
+## Technologies Used
+- Java
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- MySQL
+- Spring Security
+- HTML
+- CSS
+- JavaScript
+- Maven
 
-Open http://localhost:8080
+## Main Features
+- User Registration and Login
+- Product Management
+- Product Browsing
+- Shopping Cart
+- Order Management
+- Admin Dashboard
+- Database Integration
+- Authentication and Authorization
 
-Uses an H2 file database by default. For MySQL, set `DB_PASSWORD` and run:
+## Architecture
+Controller → Service → Repository → Database
 
-    mvn spring-boot:run -Dspring-boot.run.profiles=mysql
-
-## API
-- `POST /api/auth/register`
-- `GET /api/products` (public), `POST`, `DELETE /{id}` (logged in)
-- `GET /api/cart`, `POST`/`DELETE /api/cart/{productId}`
-- `GET`/`POST /api/orders`
-
-## Limitation
-Demo project: any logged-in user can add or delete products, and there is no HTTPS.
+## Tools
+- Visual Studio Code
+- MySQL
+- Git and GitHub
+- Maven
